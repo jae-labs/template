@@ -1,60 +1,44 @@
-<p align="center">
-  <img
-    src="logo/logo-xs.png"
-    alt="Project Horizon Logo"
-    width="120"
-  />
-</p>
+<h1 align="center">Project Horizon</h1>
 
 <p align="center">
-  <a href="https://github.com/OWNER/REPO/issues">
+  <a href="https://github.com/jae-labs/template/issues">
     <img
-      src="https://img.shields.io/github/issues/OWNER/REPO"
+      src="https://img.shields.io/github/issues/jae-labs/template"
       alt="GitHub issues"
     />
   </a>
-  <a href="https://github.com/OWNER/REPO/stargazers">
+  <a href="https://github.com/jae-labs/template">
     <img
-      src="https://img.shields.io/github/stars/OWNER/REPO"
+      src="https://img.shields.io/github/stars/jae-labs/template"
       alt="GitHub stars"
     />
   </a>
-  <a href="https://github.com/OWNER/REPO/network">
+  <a href="https://github.com/jae-labs/template/network">
     <img
-      src="https://img.shields.io/github/forks/OWNER/REPO"
+      src="https://img.shields.io/github/forks/jae-labs/template"
       alt="GitHub forks"
     />
   </a>
-  <a href="https://github.com/OWNER/REPO/actions/workflows/ci.yml">
+  <a href="https://github.com/jae-labs/template/actions/workflows/ci.yml">
     <img
-      src="https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg"
+      src="https://github.com/jae-labs/template/actions/workflows/ci.yml/badge.svg?branch=main"
       alt="CI"
-    />
-  </a>
-  <a href="https://github.com/OWNER/REPO/actions/workflows/release.yml">
-    <img
-      src="https://github.com/OWNER/REPO/actions/workflows/release.yml/badge.svg"
-      alt="Release"
     />
   </a>
   <a href="LICENSE">
     <img
-      src="https://img.shields.io/github/license/OWNER/REPO"
+      src="https://img.shields.io/github/license/jae-labs/template"
       alt="License"
-    />
-  </a>
-  <a href="https://github.com/OWNER/REPO/releases">
-    <img
-      src="https://img.shields.io/github/v/release/OWNER/REPO"
-      alt="GitHub release"
     />
   </a>
 </p>
 
 Project Horizon is `[ONE_SENTENCE_DESCRIPTION]`.
 
-Replace `OWNER`, `REPO`, bracketed placeholders, and sample commands before
-publishing.
+When using this template, replace `jae-labs/template` in the badges,
+contributing link, and star history with your own `OWNER/REPO`. Adjust the CI
+badge's branch if needed, and add release badges once your project has releases.
+Replace bracketed placeholders and sample commands before publishing.
 
 **Why Project Horizon?**
 
@@ -115,7 +99,7 @@ examples are inactive until copied into `.github/workflows`.
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/OWNER/REPO?tab=contributing-ov-file).
+See [CONTRIBUTING.md](https://github.com/jae-labs/template?tab=contributing-ov-file).
 
 ## Agent Notes
 
@@ -128,9 +112,9 @@ See [LICENSE](LICENSE).
 ## Star History
 
 <p align="center">
-  <a href="https://www.star-history.com/#OWNER/REPO&type=date">
+  <a href="https://www.star-history.com/#jae-labs/template&type=date">
     <img
-      src="https://api.star-history.com/svg?repos=OWNER/REPO&type=date&legend=top-left"
+      src="https://api.star-history.com/svg?repos=jae-labs/template&type=date&legend=top-left"
       alt="Star History Chart"
     />
   </a>
