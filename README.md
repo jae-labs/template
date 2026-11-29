@@ -115,7 +115,7 @@ examples are inactive until copied into `.github/workflows`.
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/jae-labs/template?tab=contributing-ov-file).
+See [CONTRIBUTING.md](https://github.com/OWNER/REPO?tab=contributing-ov-file).
 
 ## Agent Notes
 
