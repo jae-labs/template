@@ -1,4 +1,4 @@
-<h1 align="center">Project Horizon</h1>
+# Project Horizon
 
 <p align="center">
   <a href="https://github.com/jae-labs/template/issues">
