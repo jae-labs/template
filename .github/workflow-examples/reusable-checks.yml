@@ -1,0 +1,16 @@
+---
+name: Reusable checks example
+
+"on":
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Shared checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Replace with project checks
+        run: echo "Add the checks callers should share."

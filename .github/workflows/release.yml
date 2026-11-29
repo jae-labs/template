@@ -13,7 +13,7 @@ name: Release
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref_name || inputs.tag }}
@@ -23,18 +23,12 @@ jobs:
   release:
     name: Draft Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       HAS_HONEYCOMB_KEY: ${{ secrets.HONEYCOMB_API_KEY != '' }}
 
     steps:
-      - name: Honeycomb Buildevents
-        if: env.HAS_HONEYCOMB_KEY == 'true'
-        uses: honeycombio/gha-buildevents@1dad608d8534ec0fdf57e7503ceb8256b5ddc531 # ratchet:honeycombio/gha-buildevents@v4.0.0
-        with:
-          apikey: ${{ secrets.HONEYCOMB_API_KEY }}
-          dataset: gha-builds
-          status: ${{ job.status }}
-
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
         with:
@@ -49,11 +43,18 @@ jobs:
       - name: Resolve release tag
         id: release
         shell: bash
+        env:
+          DISPATCH_TAG: ${{ inputs.tag }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            tag="${{ inputs.tag }}"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            tag="$DISPATCH_TAG"
           else
             tag="${GITHUB_REF_NAME}"
+          fi
+
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+            printf 'Unsupported release tag: %s\n' "$tag" >&2
+            exit 1
           fi
 
           printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
@@ -63,11 +64,11 @@ jobs:
 
       - name: Build release artifacts
         shell: bash
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: |
           mkdir -p dist
-          printf '%s\n' \
-            'Replace this placeholder with Project Horizon release artifacts.' \
-            > dist/README.txt
+          printf 'Release artifacts for %s.\n' "$RELEASE_TAG" > dist/README.txt
 
       - name: Create or update draft release
         env:
@@ -84,3 +85,12 @@ jobs:
               --target "$GITHUB_SHA" \
               --title "$RELEASE_TAG"
           fi
+
+      - name: Honeycomb Buildevents
+        if: always() && env.HAS_HONEYCOMB_KEY == 'true'
+        continue-on-error: true
+        uses: honeycombio/gha-buildevents@1dad608d8534ec0fdf57e7503ceb8256b5ddc531 # ratchet:honeycombio/gha-buildevents@v4.0.0
+        with:
+          apikey: ${{ secrets.HONEYCOMB_API_KEY }}
+          dataset: gha-builds
+          status: ${{ job.status }}

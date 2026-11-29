@@ -31,7 +31,7 @@ run = """
 yamllint .
 markdownlint-cli2 "**/*.md" "#node_modules"
 taplo fmt --check .air.toml mise.toml
-actionlint .github/workflows/*.yml
+actionlint .github/workflows/*.yml .github/workflow-examples/*.yml
 golangci-lint config verify
 lefthook validate
 

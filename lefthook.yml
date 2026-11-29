@@ -50,7 +50,7 @@ pre-commit:
       run: markdownlint-cli2 {staged_files}
 
     github-actions-lint:
-      glob: ".github/workflows/*.{yml,yaml}"
+      glob: ".github/{workflows,workflow-examples}/*.{yml,yaml}"
       run: actionlint {staged_files}
 
     terraform-lint:
