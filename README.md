@@ -100,6 +100,10 @@ Designed for `[AUDIENCE]`, Project Horizon provides `[PRIMARY_CAPABILITY]` with
 
 That's it. Project Horizon is ready for `[EXPECTED_RESULT]`.
 
+CI and release workflows send build telemetry to Honeycomb's `gha-builds`
+dataset when the `HONEYCOMB_API_KEY` GitHub Actions secret is configured.
+Without the secret, including on fork pull requests, telemetry is skipped.
+
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/jae-labs/template?tab=contributing-ov-file).
