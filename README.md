@@ -102,7 +102,16 @@ That's it. Project Horizon is ready for `[EXPECTED_RESULT]`.
 
 CI and release workflows send build telemetry to Honeycomb's `gha-builds`
 dataset when the `HONEYCOMB_API_KEY` GitHub Actions secret is configured.
-Without the secret, including on fork pull requests, telemetry is skipped.
+Telemetry is best-effort and skipped without the secret, including on fork
+pull requests.
+
+## GitHub Actions
+
+The active workflows provide CI and tag-based draft releases. Additional
+opt-in patterns for deployment previews, reusable workflows, scheduled scans,
+matrix checks, dependency review, and Terraform are documented in
+[`.github/workflow-examples`](.github/workflow-examples/README.md). Those
+examples are inactive until copied into `.github/workflows`.
 
 ## Contributing
 
