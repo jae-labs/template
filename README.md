@@ -125,8 +125,6 @@ See [AGENTS.md](AGENTS.md).
 
 See [LICENSE](LICENSE).
 
-## Stars
-
 ## Star History
 
 <p align="center">
