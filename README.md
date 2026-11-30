@@ -1,13 +1,25 @@
 # Project Horizon
 
 <p align="center">
+  <a href="https://github.com/jae-labs/template/actions/workflows/ci.yml">
+    <img
+      src="https://github.com/jae-labs/template/actions/workflows/ci.yml/badge.svg?branch=main"
+      alt="CI"
+    />
+  </a>
+  <a href="LICENSE">
+    <img
+      src="https://img.shields.io/github/license/jae-labs/template"
+      alt="License"
+    />
+  </a>
   <a href="https://github.com/jae-labs/template/issues">
     <img
       src="https://img.shields.io/github/issues/jae-labs/template"
       alt="GitHub issues"
     />
   </a>
-  <a href="https://github.com/jae-labs/template">
+  <a href="https://github.com/jae-labs/template/stargazers">
     <img
       src="https://img.shields.io/github/stars/jae-labs/template"
       alt="GitHub stars"
@@ -19,16 +31,10 @@
       alt="GitHub forks"
     />
   </a>
-  <a href="https://github.com/jae-labs/template/actions/workflows/ci.yml">
+  <a href="https://buymeacoffee.com/luiz1361">
     <img
-      src="https://github.com/jae-labs/template/actions/workflows/ci.yml/badge.svg?branch=main"
-      alt="CI"
-    />
-  </a>
-  <a href="LICENSE">
-    <img
-      src="https://img.shields.io/github/license/jae-labs/template"
-      alt="License"
+      src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-donate-orange.svg?logo=buymeacoffee"
+      alt="Buy Me A Coffee"
     />
   </a>
 </p>
