@@ -6,74 +6,66 @@
 #   mise install
 
 pre-commit:
-  parallel: false
-  commands:
-    go-fmt:
+  jobs:
+    - name: go-fmt
       glob: "**/*.go"
       run: gofmt -w {staged_files}
       stage_fixed: true
-
-    shell-fmt:
+    - name: python-fmt
+      glob: "**/*.py"
+      run: ruff format {staged_files}
+      stage_fixed: true
+    - name: shell-fmt
       glob: "**/*.{sh,bash}"
       run: shfmt -w {staged_files}
       stage_fixed: true
-
-    prettier:
+    - name: prettier
       glob: "**/*.{js,jsx,ts,tsx,json,css,scss,md,yml,yaml}"
       run: prettier --write {staged_files}
       stage_fixed: true
-
-    taplo-fmt:
+    - name: taplo-fmt
       glob: "**/*.toml"
       run: taplo fmt {staged_files}
       stage_fixed: true
-
-    terraform-fmt:
+    - name: terraform-fmt
       glob: "**/*.tf"
       run: terraform fmt -recursive
       stage_fixed: true
-
-    go-lint:
+    - name: go-lint
       glob: "**/*.go"
       run: golangci-lint run --timeout=5m
-
-    shell-lint:
+    - name: python-lint
+      glob: "**/*.py"
+      run: ruff check {staged_files}
+    - name: shell-lint
       glob: "**/*.{sh,bash}"
       run: shellcheck {staged_files}
-
-    yaml-lint:
+    - name: yaml-lint
       glob: "**/*.{yml,yaml}"
       run: yamllint {staged_files}
-
-    markdown-lint:
+    - name: markdown-lint
       glob: "**/*.md"
       run: markdownlint-cli2 {staged_files}
-
-    github-actions-lint:
+    - name: github-actions-lint
       glob: ".github/{workflows,workflow-examples}/*.{yml,yaml}"
       run: actionlint {staged_files}
-
-    terraform-lint:
+    - name: terraform-lint
       glob: "**/*.tf"
       run: tflint --recursive --config="$PWD/.tflint.hcl"
-
-    ansible-lint:
+    - name: ansible-lint
       glob: "{ansible/**,playbooks/**,roles/**,collections/**}"
       env:
         ANSIBLE_ROLES_PATH: roles
       run: ansible-lint
-
-    secrets-scan:
+    - name: secrets-scan
       run: gitleaks protect --staged --redact --verbose
 
 pre-push:
-  parallel: false
-  commands:
-    go-test:
+  jobs:
+    - name: go-test
       glob: "**/*.go"
       run: go test -race ./...
-
-    node-check:
+    - name: node-check
       glob: "{package.json,pnpm-lock.yaml,src/**,app/**,web/**}"
       run: |
         if [ -f pnpm-lock.yaml ]; then
@@ -81,8 +73,7 @@ pre-push:
         elif [ -f package.json ]; then
           npm run check --if-present
         fi
-
-    terraform-check:
+    - name: terraform-check
       glob: "**/*.tf"
       run: |
         terraform fmt -check -recursive
