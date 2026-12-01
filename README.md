@@ -97,7 +97,8 @@ pull requests.
 
 ## GitHub Actions
 
-The active workflows provide CI and tag-based draft releases. Additional
+The active workflows provide CI and automated semver releases on `main` (with
+optional version override via manual dispatch). Additional
 opt-in patterns for deployment previews, reusable workflows, scheduled scans,
 matrix checks, dependency review, and Terraform are documented in
 [`.github/workflow-examples`](.github/workflow-examples/README.md). Those
