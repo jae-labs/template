@@ -22,3 +22,7 @@ permissions for your project; do not copy credentials into workflow files.
 
 The repository's lint task and Lefthook action lint check validate both the
 active workflows and these examples with `actionlint`.
+
+Pull requests changing workflows or these examples also run a separate offline
+zizmor advisory. Review its log for action pinning and permission findings;
+this report does not change the required repository check.
