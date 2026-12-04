@@ -1,84 +1,55 @@
 # AGENTS.md
 
-## Purpose
+## Mission
 
-Project Horizon is a template for `[PROJECT_TYPE]` projects that solve `[PROBLEM_STATEMENT]` for `[AUDIENCE]`.
+- `[PROJECT_NAME]` is a `[PROJECT_TYPE]` repository that `[PROBLEM_STATEMENT]` for `[AUDIENCE]`.
+- Replace bracketed placeholders and remove unused sections before using this file in a real repository.
 
-Replace bracketed placeholders before using this file in a real repository.
+## Start Here
 
-## Repo Shape
+- Install local tooling: `mise install` (versions in `mise.toml`)
+- Install Git hooks: `lefthook install` (configured in `lefthook.yml`)
+- Use Doppler for runtime secrets (`doppler run -- ...`); do not add `.env` workflows unless explicitly required.
 
-Keep the sections that match the project and remove the rest.
+## Required Verification
 
-- `cmd/project-horizon`: Go CLI or service entrypoint
-- `src/`: application source code
-- `internal/`: private Go packages
-- `pkg/`: reusable Go packages
-- `web/` or `app/`: frontend application
-- `infra/` or `terraform/`: infrastructure as code
-- `ansible/`, `roles/`, or `playbooks/`: Ansible automation
-- `scripts/`: small operational scripts
-- `docs/`: project documentation and runbooks
-- `.github/workflows/`: CI, release, and maintenance workflows
-
-## Make Changes Safely
-
-- Prefer small, focused diffs.
-- Preserve the package and module boundaries already present.
-- Keep imports on the configured module path, for example `<MODULE_PATH>/...`.
-- Add or update tests for logic changes.
-- Do not mix unrelated cleanup into feature work.
-- Prefer existing helpers, commands, and project patterns over new parallel abstractions.
-- Treat secrets, credentials, state files, and generated artifacts as local-only unless explicitly documented.
-- Use Doppler for runtime configuration; do not add `.env` workflows unless the
-  repository explicitly requires them.
-
-## Validate Before Done
-
-Use project-native commands first. If a `Makefile`, `package.json`,
-`go.mod`, or task runner exists, read it before adding new commands.
-
-Common template checks:
+Use project-native commands first (read `mise.toml`, `Makefile`, `package.json`, `pyproject.toml`, or `go.mod` before adding new commands):
 
 ```bash
-mise install
 mise run lint
 mise run check
-```
-
-Common project-specific checks:
-
-```bash
-make fmt
-make test
-make lint
-go test ./...
-pnpm check
-terraform fmt -check -recursive
-tflint --recursive
-ansible-lint
+lefthook run pre-commit
 ```
 
 If a command fails, report the exact failure and the next likely fix path.
 
-## Git Hooks
+## Routing
 
-This repository uses Lefthook via `lefthook.yml`.
+Keep only the directories that exist in this repository:
 
-```bash
-lefthook install
-```
+- `cmd/` / `src/` / `internal/` / `pkg/`: application source code
+- `infra/` / `terraform/` / `ansible/`: infrastructure and automation
+- `scripts/`: operational scripts
+- `docs/`: architecture, runbooks, and domain guides
+- `.github/workflows/`: CI and release workflows
 
-Sample hooks include:
+## Change Rules
 
-- `pre-commit`: formatting, linting, Actions checks, Terraform checks,
-  Ansible checks, and secret scanning.
-- `pre-push`: broader tests and project-level checks.
+- Prefer small, focused diffs that preserve existing module and package boundaries.
+- Add or update tests for logic changes; never downgrade tests or lint rules to pass checks.
+- Every time code changes, scan and update affected docs, tests, `AGENTS.md`, and CI workflows in the same change.
+- Flag pre-existing lint, test, or security debt separately rather than mixing unrelated cleanup into feature work.
 
-## Notes For Agents
+## Boundaries
 
-- Read `README.md`, `mise.toml`, `lefthook.yml`, and `Makefile` if present
-  before changing developer workflows.
-- Prefer updating existing patterns over adding new conventions.
-- Flag lint, test, security, or template debt that you did not introduce.
-- Keep generated files out of reviews unless they are required outputs.
+- Do not commit secrets, credentials, state files, or generated artifacts unless explicitly documented.
+- All code changes must go through a pull request with passing CI checks; merge only after CI passes.
+- Do not `git commit`, `git push`, or open pull requests unless the user explicitly asks for that step.
+- Ask before acting on destructive or ambiguous changes.
+
+## Docs Map
+
+Link to domain-specific guides here so `AGENTS.md` stays concise (progressive discovery):
+
+- Architecture: `docs/architecture.md`
+- Operations / deployment: `docs/deployment.md`
