@@ -54,6 +54,7 @@ $RECYCLE.BIN/
 # Local environment dumps, credentials, and certificates
 .env
 .env.*
+!.env.example
 *.crt
 *.csr
 *.der
@@ -64,7 +65,7 @@ $RECYCLE.BIN/
 *.jks
 *-sa-key.json
 secrets/
-**/secrets/
+!**/fixtures/secrets/
 .doppler/
 
 # Logs, reports, and coverage
@@ -83,18 +84,6 @@ coverage.*
 junit.xml
 test-results/
 playwright-report/
-
-# Archives and packaged artifacts
-*.7z
-*.dmg
-*.gz
-*.iso
-*.jar
-*.rar
-*.tar
-*.tgz
-*.war
-*.zip
 
 # Go
 *.exe
@@ -126,7 +115,6 @@ node_modules/
 storybook-static/
 
 # Python
-.python-version
 .venv/
 venv/
 ENV/
@@ -179,7 +167,11 @@ composer.phar
 **/.terraform/
 *.tfstate
 *.tfstate.*
+.terraform.tfstate.lock.info
 *.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
 crash.log
 crash.*.log
 override.tf
@@ -209,12 +201,8 @@ docker-compose.override.yml
 .vercel/
 .netlify/
 
-# Databases and local state
-*.db
-*.db-shm
-*.db-wal
-*.sqlite
-*.sqlite3
+# Local state
+/.data/
 .cache/
 .tmp/
 
