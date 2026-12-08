@@ -8,8 +8,7 @@ name: CI
     types: [opened, synchronize, reopened, ready_for_review, edited]
   workflow_dispatch: {}
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -31,7 +30,7 @@ jobs:
     name: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && 'CI Gate' || 'Branch validation summary' }}
     if: ${{ always() }}
     needs: [ci]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
     steps:
