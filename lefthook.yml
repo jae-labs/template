@@ -1,45 +1,8 @@
----
-# Lefthook Git hooks for Project Horizon.
-# https://github.com/evilmartians/lefthook
-#
-# Tool versions are pinned via mise. Install them with:
-#   mise install
+# Lefthook Git hooks (https://github.com/evilmartians/lefthook)
+# Install tools with `mise install` and hooks with `lefthook install`.
 
 pre-commit:
   jobs:
-    - name: go-fmt
-      glob: "**/*.go"
-      run: gofmt -w {staged_files}
-      stage_fixed: true
-    - name: python-fmt
-      glob: "**/*.py"
-      run: ruff format {staged_files}
-      stage_fixed: true
-    - name: shell-fmt
-      glob: "**/*.{sh,bash}"
-      run: shfmt -w {staged_files}
-      stage_fixed: true
-    - name: prettier
-      glob: "**/*.{js,jsx,ts,tsx,json,css,scss,md,yml,yaml}"
-      run: prettier --write {staged_files}
-      stage_fixed: true
-    - name: taplo-fmt
-      glob: "**/*.toml"
-      run: taplo fmt {staged_files}
-      stage_fixed: true
-    - name: terraform-fmt
-      glob: "**/*.tf"
-      run: terraform fmt -recursive
-      stage_fixed: true
-    - name: go-lint
-      glob: "**/*.go"
-      run: golangci-lint run --timeout=5m
-    - name: python-lint
-      glob: "**/*.py"
-      run: ruff check {staged_files}
-    - name: shell-lint
-      glob: "**/*.{sh,bash}"
-      run: shellcheck {staged_files}
     - name: yaml-lint
       glob: "**/*.{yml,yaml}"
       run: yamllint {staged_files}
@@ -47,34 +10,12 @@ pre-commit:
       glob: "**/*.md"
       run: markdownlint-cli2 {staged_files}
     - name: github-actions-lint
-      glob: ".github/{workflows,workflow-examples}/*.{yml,yaml}"
+      glob: ".github/workflows/*.{yml,yaml}"
       run: actionlint {staged_files}
-    - name: terraform-lint
-      glob: "**/*.tf"
-      run: tflint --recursive --config="$PWD/.tflint.hcl"
-    - name: ansible-lint
-      glob: "{ansible/**,playbooks/**,roles/**,collections/**}"
-      env:
-        ANSIBLE_ROLES_PATH: roles
-      run: ansible-lint
     - name: secrets-scan
       run: gitleaks protect --staged --redact --verbose
 
 pre-push:
   jobs:
-    - name: go-test
-      glob: "**/*.go"
-      run: go test -race ./...
-    - name: node-check
-      glob: "{package.json,pnpm-lock.yaml,src/**,app/**,web/**}"
-      run: |
-        if [ -f pnpm-lock.yaml ]; then
-          pnpm check
-        elif [ -f package.json ]; then
-          npm run check --if-present
-        fi
-    - name: terraform-check
-      glob: "**/*.tf"
-      run: |
-        terraform fmt -check -recursive
-        tflint --recursive --config="$PWD/.tflint.hcl"
+    - name: ci
+      run: make ci
