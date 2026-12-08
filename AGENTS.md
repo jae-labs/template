@@ -1,55 +1,27 @@
 # AGENTS.md
 
-## Mission
+## Overview
 
-- `[PROJECT_NAME]` is a `[PROJECT_TYPE]` repository that `[PROBLEM_STATEMENT]` for `[AUDIENCE]`.
-- Replace bracketed placeholders and remove unused sections before using this file in a real repository.
+- `[PROJECT_NAME]` is a `[PROJECT_TYPE]` repository in `jae-labs` that `[PROBLEM_STATEMENT]`.
+- Replace bracketed placeholders before using this repository in production.
 
-## Start Here
-
-- Install local tooling: `mise install` (versions in `mise.toml`)
-- Install Git hooks: `lefthook install` (configured in `lefthook.yml`)
-- Use Doppler for runtime secrets (`doppler run -- ...`); do not add `.env` workflows unless explicitly required.
-
-## Required Verification
-
-Use project-native commands first (read `mise.toml`, `Makefile`, `package.json`, `pyproject.toml`, or `go.mod` before adding new commands):
+## Commands
 
 ```bash
-mise run lint
-mise run check
-lefthook run pre-commit
+mise install        # Install pinned local tooling (mise.toml)
+lefthook install    # Install Git hooks (lefthook.yml)
+make ci             # Run all lint and test checks
 ```
 
-If a command fails, report the exact failure and the next likely fix path.
+## CI/CD Conventions
 
-## Routing
+- Consumer workflows are thin declarative callers targeting `jae-labs/.github` at `@main` (see `jae-labs/.github/AGENTS.md` for full org policy and workflow taxonomy).
+- Keep all repo-unique build, lint, and test logic in `Makefile` (`ci` target) rather than duplicating steps in `.github/workflows/ci.yml`.
+- Preserve `CI Gate` as the required check and keep `concurrency.cancel-in-progress` restricted to `pull_request` events so `main` pushes are never cancelled.
+- Never add inline `gha-buildevents` steps — CI workflow and job telemetry is published centrally by `ci-telemetry.yml` (`reusable-ops-telemetry.yml@main`).
 
-Keep only the directories that exist in this repository:
+## Constraints
 
-- `cmd/` / `src/` / `internal/` / `pkg/`: application source code
-- `infra/` / `terraform/` / `ansible/`: infrastructure and automation
-- `scripts/`: operational scripts
-- `docs/`: architecture, runbooks, and domain guides
-- `.github/workflows/`: CI and release workflows
-
-## Change Rules
-
-- Prefer small, focused diffs that preserve existing module and package boundaries.
-- Add or update tests for logic changes; never downgrade tests or lint rules to pass checks.
-- Every time code changes, scan and update affected docs, tests, `AGENTS.md`, and CI workflows in the same change.
-- Flag pre-existing lint, test, or security debt separately rather than mixing unrelated cleanup into feature work.
-
-## Boundaries
-
-- Do not commit secrets, credentials, state files, or generated artifacts unless explicitly documented.
-- All code changes must go through a pull request with passing CI checks; merge only after CI passes.
-- Do not `git commit`, `git push`, or open pull requests unless the user explicitly asks for that step.
-- Ask before acting on destructive or ambiguous changes.
-
-## Docs Map
-
-Link to domain-specific guides here so `AGENTS.md` stays concise (progressive discovery):
-
-- Architecture: `docs/architecture.md`
-- Operations / deployment: `docs/deployment.md`
+- All changes go through a pull request with passing `CI Gate`.
+- Never commit secrets; use Doppler (`doppler run -- ...`) for local runtime secrets.
+- Update `Makefile`, tests, and this file whenever project commands or structure change.

@@ -1,4 +1,3 @@
----
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -9,9 +8,6 @@ updates:
       default-days: 3
     open-pull-requests-limit: 5
     groups:
-      shared-workflows:
-        patterns:
-          - "jae-labs/.github"
       minor-and-patch:
         update-types:
           - "minor"
@@ -22,92 +18,58 @@ updates:
     assignees:
       - "luiz1361"
 
-  - package-ecosystem: "gomod"
-    directory: "/"
-    schedule:
-      interval: "daily"
-    cooldown:
-      default-days: 3
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-    labels:
-      - "dependencies"
-      - "go"
-    assignees:
-      - "luiz1361"
-
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "daily"
-    cooldown:
-      default-days: 3
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-    labels:
-      - "dependencies"
-      - "npm"
-    assignees:
-      - "luiz1361"
-
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "daily"
-    cooldown:
-      default-days: 3
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-    labels:
-      - "dependencies"
-      - "python"
-    assignees:
-      - "luiz1361"
-
-  - package-ecosystem: "terraform"
-    directory: "/"
-    schedule:
-      interval: "daily"
-    cooldown:
-      default-days: 3
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-    labels:
-      - "dependencies"
-      - "terraform"
-    assignees:
-      - "luiz1361"
-
-  - package-ecosystem: "docker"
-    directory: "/"
-    schedule:
-      interval: "daily"
-    cooldown:
-      default-days: 3
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types:
-          - "minor"
-          - "patch"
-    labels:
-      - "dependencies"
-      - "docker"
-    assignees:
-      - "luiz1361"
+  # Uncomment the ecosystem(s) used by this repository:
+  #
+  # - package-ecosystem: "uv"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "daily"
+  #   cooldown:
+  #     default-days: 3
+  #   open-pull-requests-limit: 5
+  #   groups:
+  #     minor-and-patch:
+  #       update-types:
+  #         - "minor"
+  #         - "patch"
+  #   labels:
+  #     - "dependencies"
+  #     - "python"
+  #   assignees:
+  #     - "luiz1361"
+  #
+  # - package-ecosystem: "npm"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "daily"
+  #   cooldown:
+  #     default-days: 3
+  #   open-pull-requests-limit: 5
+  #   groups:
+  #     minor-and-patch:
+  #       update-types:
+  #         - "minor"
+  #         - "patch"
+  #   labels:
+  #     - "dependencies"
+  #     - "npm"
+  #   assignees:
+  #     - "luiz1361"
+  #
+  # - package-ecosystem: "gomod"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "daily"
+  #   cooldown:
+  #     default-days: 3
+  #   open-pull-requests-limit: 5
+  #   groups:
+  #     minor-and-patch:
+  #       update-types:
+  #         - "minor"
+  #         - "patch"
+  #   labels:
+  #     - "dependencies"
+  #     - "go"
+  #   assignees:
+  #     - "luiz1361"
