@@ -24,8 +24,6 @@ jobs:
     name: Create Release
     permissions:
       contents: write
-    uses: jae-labs/.github/.github/workflows/release-template.yml@main
+    uses: jae-labs/.github/.github/workflows/reusable-cd-template-release.yml@main
     with:
       version: ${{ inputs.version || '' }}
-    secrets:
-      HONEYCOMB_API_KEY: ${{ secrets.HONEYCOMB_API_KEY }}
