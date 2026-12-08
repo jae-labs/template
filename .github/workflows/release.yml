@@ -24,7 +24,7 @@ jobs:
     name: Create Release
     permissions:
       contents: write
-    uses: jae-labs/.github/.github/workflows/release-template.yml@e6ad1194756125df34eefe9d2e4c4412326e6d9c
+    uses: jae-labs/.github/.github/workflows/release-template.yml@main
     with:
       version: ${{ inputs.version || '' }}
     secrets:
