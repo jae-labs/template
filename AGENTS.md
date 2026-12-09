@@ -8,7 +8,6 @@
 ## Commands
 
 ```bash
-mise install        # Install pinned local tooling (mise.toml)
 lefthook install    # Install Git hooks (lefthook.yml)
 make ci             # Run all lint and test checks
 ```

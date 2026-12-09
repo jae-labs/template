@@ -1,5 +1,5 @@
 # Lefthook Git hooks (https://github.com/evilmartians/lefthook)
-# Install tools with `mise install` and hooks with `lefthook install`.
+# Install hooks with `lefthook install`.
 
 pre-commit:
   jobs:

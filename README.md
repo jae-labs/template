@@ -27,7 +27,6 @@
 ## Quick Start
 
 ```bash
-mise install
 lefthook install
 make ci
 ```
