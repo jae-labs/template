@@ -13,6 +13,9 @@
       alt="License"
     />
   </a>
+  <a href="https://github.com/jae-labs/template/issues"><img src="https://img.shields.io/github/issues/jae-labs/template" alt="GitHub issues"></a>
+  <a href="https://github.com/jae-labs/template/stargazers"><img src="https://img.shields.io/github/stars/jae-labs/template" alt="GitHub stars"></a>
+  <a href="https://github.com/jae-labs/template/network"><img src="https://img.shields.io/github/forks/jae-labs/template" alt="GitHub forks"></a>
 </p>
 
 `[PROJECT_NAME]` is `[ONE_SENTENCE_DESCRIPTION]`.
