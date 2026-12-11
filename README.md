@@ -31,9 +31,9 @@ lefthook install
 make ci
 ```
 
-## CI/CD & Telemetry
+## Contributing
 
-All shared CI, security, license, Dependabot auto-merge, and Honeycomb telemetry workflows live in [`jae-labs/.github`](https://github.com/jae-labs/.github) (see its `AGENTS.md` for conventions).
+See [CONTRIBUTING.md](https://github.com/jae-labs/template?tab=contributing-ov-file).
 
 ## Agent Notes
 
