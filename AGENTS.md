@@ -25,6 +25,10 @@ make ci             # Run all lint and test checks
 - Never commit secrets; use Doppler (`doppler run -- ...`) for local runtime secrets.
 - Update `Makefile`, tests, and this file whenever project commands or structure change.
 
+## Testing
+
+Follow the [JAE Labs testing guidelines](https://github.com/jae-labs/.github/blob/main/AGENTS.md#testing).
+
 ## Engineering Principles & Org Standards
 
 This repository follows the shared `jae-labs` engineering principles and baseline standards:
